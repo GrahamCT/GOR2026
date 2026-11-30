@@ -1,4 +1,5 @@
 import os
+import csv
 import shutil
 import glob
 from datetime import date
@@ -10,6 +11,7 @@ from dotenv import load_dotenv
 
 DOWNLOADS = os.path.join(os.path.expanduser("~"), "Downloads")
 DEST = r"\\CTI-AZURE-SQL1\Backup"
+RECIPIENTS_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "report_recipients.csv")
 
 PATTERNS = [
     ("export_export-bookreport_*.csv", "export_export-bookreport.csv"),
@@ -22,6 +24,61 @@ def newest_match(folder: str, pattern: str) -> str | None:
         return None
     # Pick most recently modified (in case there are multiple)
     return max(matches, key=os.path.getmtime)
+
+def load_recipients(path: str) -> list[str]:
+    """Read email addresses from the first column of the CSV (header row optional, ';' tolerated)."""
+    recipients = []
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        for row in csv.reader(f):
+            if not row:
+                continue
+            for email in row[0].split(";"):
+                email = email.strip()
+                if "@" in email and email not in recipients:
+                    recipients.append(email)
+    return recipients
+
+def subject_from_filename(filename: str) -> str:
+    """Booking_report_2026_November_09.xlsx -> Booking Report 2026 November 09"""
+    stem = os.path.splitext(os.path.basename(filename))[0]
+    return " ".join(part.capitalize() for part in stem.split("_") if part)
+
+def email_report(filepath: str):
+    recipients = load_recipients(RECIPIENTS_CSV)
+    if not recipients:
+        print(f"❌ No recipients found in {RECIPIENTS_CSV}")
+        return
+
+    subject = subject_from_filename(filepath)
+
+    # Open the spreadsheet for review before asking to send
+    os.startfile(filepath)
+    print()
+    print(f"📧 Subject:    {subject}")
+    print(f"📎 Attachment: {filepath}")
+    print(f"👥 To ({len(recipients)}):")
+    for r in recipients:
+        print(f"     {r}")
+    print()
+    answer = input("Review the spreadsheet. Send email? Type 'Yes' to send: ").strip().lower()
+    if answer not in ("yes", "y"):
+        print("✋ Email not sent.")
+        return
+
+    import win32com.client  # Windows/Outlook only; requires pywin32
+
+    outlook = win32com.client.Dispatch("Outlook.Application")
+    mail = outlook.CreateItem(0)  # olMailItem
+    mail.To = "; ".join(recipients)
+    mail.Subject = subject
+    mail.Body = (
+        "Hi all,\n\n"
+        f"Please find attached the {subject}.\n\n"
+        "Kind regards"
+    )
+    mail.Attachments.Add(os.path.abspath(filepath))
+    mail.Send()
+    print(f"✅ Email sent to {len(recipients)} recipients.")
 
 def main():
     os.makedirs(DEST, exist_ok=True)
@@ -96,6 +153,8 @@ def main():
 
     wb.save(filepath)
     print(f"📊 {len(rows)} rows written to {filepath}")
+
+    email_report(filepath)
 
     print("🎉 Done.")
 

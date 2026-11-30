@@ -1,0 +1,91 @@
+I hope you are well.
+
+The Unlimited has requested that the additional fields outlined below be included in their weekly reporting.
+
+Please could you confirm the estimated turnaround time for implementing these changes and provide a cost estimate for the required development?
+
+The client's request and my responses are included below in red for your reference.
+
+Request from The Unlimited:
+
+ 
+
+
+
+Field
+
+Purpose
+
+Request ID
+
+Unique identifier for each request – This is the customer number currently - TU Number
+
+Previous Report Status
+
+Tracks changes in request status – The current report has the Status and Reported Type
+
+Status Change Date
+
+Identifies when the status last changed – This can be shared, requires development
+
+Last Communication Date
+
+Date of most recent customer engagement – Requires development
+
+Communication Channel
+
+How the customer was contacted - Requires development
+
+Comments
+
+Customer feedack / operational notes – This field is available internally; we can request for it to be shared on the report
+
+Next Follow-up Date
+
+When the next action is scheduled - Requires development
+
+Voucher / Quote Reference
+
+Tracks vouchers or quotations issued – This depends on merchants, may not be available
+
+Redemption Date
+
+Confirms when the benefit was redeemed - Requires development
+
+ 
+
+In addition, we have also identified that the reporting statuses may indicate that a customer has redeemed a benefit, however it does not confirm whether the customer proceeded to purchase and receive the discount.
+
+To gain a clearer view of the redemption status, could we please request the following additional statuses?
+
+ 
+
+
+
+Statuses
+
+New
+
+Current
+
+Issued
+
+Current
+
+Cancelled
+
+Current
+
+Redeemed
+
+Current
+
+Voucher Lapsed
+
+New – Suggested term “Booking Lapsed”: This would replace “Voucher Lapsed”, as not all benefits involve a voucher. This status would indicate that a booking or benefit request has lapsed without being completed.
+
+Discount Redeemed
+
+ 
+
+New - The current “Redeemed” status is used when a customer has used a benefit and received the applicable discount, particularly for dining, coffee, and experiences, where applicable. Motor /Car Hire means the customer received a quote and was contacted by the establishment. This does not necessarily mean the customer completed the purchase. But it means the offer and service was provided. So, the discount was given to the customer, and we mark this as redeemed.
