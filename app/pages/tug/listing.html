@@ -1,0 +1,41 @@
+{#- Source: build.py listing_page(); category copy in app/core/tug_content.py -#}
+{% extends "tug/base.html" %}
+{% import "tug/_components.html" as c with context %}
+{% block title %}{{ cat.title }}{% endblock %}
+{% block main %}
+  <main class="lg:pb-[13px]">
+    <section class="relative flex h-[670px] items-end overflow-hidden bg-canvas lg:h-[500px] lg:items-center lg:px-8">
+      <picture><source media="(min-width: 1024px)" srcset="{{ a(cat.hero_d) }}" /><img src="{{ a(cat.hero_m or cat.hero_d) }}" alt="{{ cat.hero_alt }}" class="absolute inset-0 size-full object-cover" /></picture>
+      <div class="absolute inset-0 bg-linear-to-t from-white/80 from-[16.166%] via-white/20 via-[63.729%] to-white/0 to-[91.686%] lg:bg-linear-to-r lg:from-0% lg:via-50% lg:to-100% {{ cat.grad_d }}"></div>
+      <div class="relative mx-auto flex w-full max-w-[1216px] flex-col gap-6 px-5 py-5 lg:gap-[15px] lg:px-0 lg:py-0">
+        <h1 class="font-brand text-[80px] leading-[0.81] text-coral {{ cat.h1_d }}">{{ cat.h1 }}</h1>
+        <div class="pt-4">{{ c.cta("Start Saving Today", "#partners") }}</div>
+      </div>
+    </section>
+    <section class="bg-divider px-[22px] pt-[41px] pb-[26px] lg:flex lg:h-[95px] lg:items-center lg:px-8 lg:py-5">
+      <p class="mx-auto w-full max-w-[1216px] text-center text-xl/8 font-bold text-[#57534e] lg:pb-[15px] lg:text-left lg:text-2xl/8">{{ cat.intro }}</p>
+    </section>
+    <section id="partners" class="bg-canvas px-5 py-10 lg:px-8 {{ cat.grid_py }}">
+      <div class="mx-auto grid max-w-[1216px] grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-[repeat(4,265px)] lg:gap-x-[50px] lg:gap-y-12">
+        {%- for p in partners -%}
+        <a href="{{ prefix }}/partner/{{ p.id }}" class="block overflow-hidden rounded-[10px] bg-white shadow-card transition hover:-translate-y-0.5">
+          {#- Their card-*.png tiles are the logo centred on white, so we build that from logo_image -#}
+          <span class="flex aspect-[265/182] w-full items-center justify-center p-6"><img src="{{ media_url(p.logo_image) }}" alt="{{ p.partner_name }}" loading="lazy" class="max-h-full max-w-full object-contain" /></span>
+        </a>
+        {%- endfor -%}
+      </div>
+    </section>
+    <section class="overflow-hidden bg-divider px-5 py-10">
+      <div class="mx-auto flex max-w-[1216px] flex-col gap-5 lg:gap-20 lg:px-0">
+        <h2 class="text-[60px]/[60px] font-bold">{{ cat.how_title }}</h2>
+        <ol class="flex flex-col lg:grid lg:min-h-[284px] lg:grid-cols-4 lg:gap-16">
+          {%- for icon, title, w, body, body_m in cat.steps -%}
+          <li class="relative pt-[15px] lg:pt-12"><span aria-hidden="true" class="absolute top-[-116px] left-0 hidden font-brand text-[120px]/[192px] font-black text-coral/10 lg:block">0{{ loop.index }}</span><div class="relative flex flex-col gap-2.5 lg:gap-6"><div class="flex items-center gap-4"><span class="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-coral">{{ icon | assets | safe }}</span><h4 class="{{ w }} flex h-[70px] items-center text-2xl/[1.1] font-bold">{{ title }}</h4></div><p class="text-base/[26px] text-[#57534e]">
+            {%- if body_m -%}<span class="lg:hidden">{{ body_m | safe }}</span><span class="hidden lg:inline">{{ body | safe }}</span>{%- else -%}{{ body | safe }}{%- endif -%}
+          </p></div></li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    </section>
+  </main>
+{% endblock %}

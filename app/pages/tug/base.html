@@ -1,0 +1,149 @@
+{#- TUG redesign base. Source: design/tug/src/head.html + header.html + footer.html + script.html.
+    Rule: keep their markup/classes verbatim; only swap {{a:key}} -> {{ a('key') }} and inject data. -#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}My Unlimited Rewards{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="https://theunlimited-lifestyle.co.za/benefits/wp-content/themes/gorhino-wda/unlimitedfavicon.svg" />
+  <meta name="app-version" content="{{ app_version }}" />
+
+  <!-- Google-hosted fonts used in the design -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400&family=Space+Grotesk:wght@400&display=swap" rel="stylesheet" />
+
+  <!-- Brand fonts -->
+  <style>
+    @font-face { font-family: "Gilroy"; font-weight: 400; font-display: swap; src: url("{{ a('font-gilroy-400.otf') }}") format("opentype"); }
+    @font-face { font-family: "Gilroy"; font-weight: 500; font-display: swap; src: url("{{ a('font-gilroy-500.otf') }}") format("opentype"); }
+    @font-face { font-family: "Gilroy"; font-weight: 600; font-display: swap; src: url("{{ a('font-gilroy-600.otf') }}") format("opentype"); }
+    @font-face { font-family: "Gilroy"; font-weight: 700; font-display: swap; src: url("{{ a('font-gilroy-700.otf') }}") format("opentype"); }
+    @font-face { font-family: "The Unlimited Sans"; font-weight: 400; font-display: swap; src: url("{{ a('font-unlimited-400.woff2') }}") format("woff2"), url("{{ a('font-unlimited-400.woff') }}") format("woff"); }
+    @font-face { font-family: "The Unlimited Sans"; font-weight: 900; font-display: swap; src: url("{{ a('font-unlimited-900.woff2') }}") format("woff2"), url("{{ a('font-unlimited-900.woff') }}") format("woff"); }
+  </style>
+
+  <!-- Tailwind v4 (browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-coral: #fa453d;
+      --color-ink: #1a1c1c;
+      --color-canvas: #f9f9f9;
+      --color-divider: #f3f3f3;
+      --color-muted: #e8e8e8;
+
+      --font-gilroy: "Gilroy", ui-sans-serif, system-ui, sans-serif;
+      --font-brand: "The Unlimited Sans", "Gilroy", ui-sans-serif, sans-serif;
+      --font-manrope: "Manrope", ui-sans-serif, system-ui, sans-serif;
+      --font-grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+      --shadow-card: 0 32px 64px -12px rgba(26, 28, 28, 0.06);
+      --shadow-nav: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --drop-shadow-feature: 0 32px 32px rgba(0, 0, 0, 0.06);
+    }
+  </style>
+
+  <!-- Ours: HTMX for form posts -->
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body class="bg-canvas font-gilroy text-ink antialiased">
+
+  <header class="sticky top-0 z-50 bg-white/80 shadow-nav backdrop-blur-[12px]">
+    <div class="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between pr-5 lg:pr-8">
+      <a href="{{ nav[0][1] }}" aria-label="The Unlimited – home" class="block">
+        <img src="{{ a('logo') }}" alt="The Unlimited" width="182" height="26" class="h-[26.303px] w-[182.008px]" />
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
+        {% for label, href in nav %}
+        {% if label == active_nav %}
+        <a href="{{ href }}" aria-current="page" class="border-b-2 border-coral pb-1.5 font-grotesk text-base/6 tracking-[-0.4px] text-coral">{{ label }}</a>
+        {% else %}
+        <a href="{{ href }}" class="font-grotesk text-base/6 tracking-[-0.4px] text-ink hover:text-coral">{{ label }}</a>
+        {% endif %}
+        {% endfor %}
+      </nav>
+
+      {#- Desktop actions (search / bell / avatar) hidden for now – restore from design/tug/src/header.html -#}
+
+      <!-- Mobile burger -->
+      <button type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
+              class="relative h-[27px] w-[38px] lg:hidden">
+        <span class="absolute inset-[-7.41%_-5.26%]"><img src="{{ a('burger') }}" alt="" class="block size-full max-w-none" /></span>
+      </button>
+
+      <div class="absolute inset-x-0 bottom-0 h-px bg-divider"></div>
+    </div>
+
+    <!-- Mobile menu (not in Figma – minimal panel using the desktop nav items) -->
+    <nav id="mobile-menu" class="hidden border-t border-divider bg-white px-5 py-4 lg:hidden" aria-label="Mobile">
+      <ul class="flex flex-col gap-4 font-grotesk text-base/6 tracking-[-0.4px]">
+        {% for label, href in nav %}
+        <li><a href="{{ href }}"{% if label == active_nav %} class="text-coral"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+
+{% block main %}{% endblock %}
+
+  <!-- ============ FOOTER (shared: desktop 1280x385 / mobile 402x435) ============ -->
+  <footer class="bg-white">
+    <!-- Mobile -->
+    <div class="flex flex-col items-center gap-5 px-5 pt-[43px] pb-5 lg:hidden">
+      <div class="-mr-5 flex flex-col items-end gap-[18px] self-stretch">
+        <img src="{{ a('footer-wordmark') }}" alt="The Unlimited" class="aspect-[383.999/55.555] w-full max-w-[384px]" />
+        <img src="{{ a('footer-tagline') }}" alt="Insurance | Lifestyle | Rewards" class="h-[17.114px] w-[251.733px]" />
+      </div>
+      <a href="tel:0861990000" aria-label="Call or WhatsApp 0861 990 000">
+        <img src="{{ a('footer-call') }}" alt="Call or WhatsApp 0861 990 000 – Emergencies, Customer Care, Claims" class="h-[162.137px] w-[311.475px]" />
+      </a>
+      <ul class="flex items-center gap-[17px] py-5" aria-label="Social media">
+        <li><a href="#" aria-label="Instagram"><img src="{{ a('social-instagram') }}" alt="" class="size-[44.379px]" /></a></li>
+        <li><a href="#" aria-label="LinkedIn"><img src="{{ a('social-linkedin') }}" alt="" class="size-[44.379px]" /></a></li>
+        <li><a href="#" aria-label="X"><img src="{{ a('social-x') }}" alt="" class="size-[44.379px]" /></a></li>
+        <li><a href="#" aria-label="Facebook"><img src="{{ a('social-facebook') }}" alt="" class="size-[44.379px]" /></a></li>
+        <li><a href="#" aria-label="YouTube"><img src="{{ a('social-youtube') }}" alt="" class="size-[44.379px]" /></a></li>
+        <li><a href="#" aria-label="WhatsApp"><img src="{{ a('social-whatsapp') }}" alt="" class="size-[44.379px]" /></a></li>
+      </ul>
+    </div>
+
+    <!-- Desktop -->
+    <div class="hidden h-[385px] w-full justify-between pt-[48.46px] lg:flex">
+      <div class="flex flex-col">
+        <div class="flex items-start">
+          <img src="{{ a('footer-bar') }}" alt="" class="mt-[6.4px] h-[65.092px] w-[15.805px]" />
+          <p class="ml-[19.02px] text-[12.062px] leading-normal font-bold text-coral">Unlimit Your Life.</p>
+        </div>
+        <a href="tel:0861990000" class="mt-[45.85px] ml-8" aria-label="Call or WhatsApp 0861 990 000">
+          <img src="{{ a('footer-call') }}" alt="Call or WhatsApp 0861 990 000 – Emergencies, Customer Care, Claims" class="h-[162.137px] w-[311.474px]" />
+        </a>
+      </div>
+      <div class="flex flex-col items-end">
+        <img src="{{ a('footer-wordmark') }}" alt="The Unlimited" class="mt-[3.55px] aspect-[383.999/55.555] h-[65.811px]" />
+        <img src="{{ a('footer-tagline') }}" alt="Insurance | Lifestyle | Rewards" class="mt-[20.4px] mr-[9.6px] h-[20.62px] w-[306.367px]" />
+        <ul class="mt-auto mr-[31.6px] mb-[60.7px] flex items-center gap-[17px]" aria-label="Social media">
+          <li><a href="#" aria-label="Instagram"><img src="{{ a('social-instagram') }}" alt="" class="size-[44.379px]" /></a></li>
+          <li><a href="#" aria-label="LinkedIn"><img src="{{ a('social-linkedin') }}" alt="" class="size-[44.379px]" /></a></li>
+          <li><a href="#" aria-label="X"><img src="{{ a('social-x') }}" alt="" class="size-[44.379px]" /></a></li>
+          <li><a href="#" aria-label="Facebook"><img src="{{ a('social-facebook') }}" alt="" class="size-[44.379px]" /></a></li>
+          <li><a href="#" aria-label="YouTube"><img src="{{ a('social-youtube') }}" alt="" class="size-[44.379px]" /></a></li>
+          <li><a href="#" aria-label="WhatsApp"><img src="{{ a('social-whatsapp') }}" alt="" class="size-[44.379px]" /></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</body>
+</html>

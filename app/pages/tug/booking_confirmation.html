@@ -1,0 +1,13 @@
+{#- Source: build.py page_booking() -#}
+{% extends "tug/base.html" %}
+{% import "tug/_components.html" as c with context %}
+{% block title %}Booking received – {{ partner.partner_name }}{% endblock %}
+{% block main %}
+  <main>
+    {{ c.partner_hero(partner) }}
+    <section class="mx-auto flex max-w-[1216px] flex-col gap-6 px-5 pt-[60px] pb-10 lg:mb-10 lg:px-0">{{ c.back(prefix ~ "/experiences") }}
+      <h2 class="text-[40px]/[48px] font-bold text-black">Congratulations {{ book_name }}!</h2>
+      <p class="max-w-[656px] text-base/[26px] text-ink/70">Your booking for {{ book_guests }} guest{{ 's' if book_guests != 1 }} at {{ partner.partner_name }} on {{ book_date_display }} has been received.<br />Keep an eye out for your booking confirmation, which we’ll send via {{ book_email }} or {{ book_phone }}.</p>
+    </section>
+  </main>
+{% endblock %}

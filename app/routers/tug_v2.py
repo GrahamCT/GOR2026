@@ -1,15 +1,12 @@
-import os
-from datetime import datetime
 from fastapi import APIRouter, Form, Request, Response
 from fastapi.responses import HTMLResponse, RedirectResponse
-from app.services import comms
+from app.services import tug as tug_service
 import app.services.dal as DAL
 
 
 
 from app.core.templates import templates
 
-BOOKING_EMAIL = os.getenv("BOOKING_EMAIL", "diningrewards@gorhino.co.za")
 LOGIN_URL = "/benefits/"
 
 def _login_redirect(request: Request):
@@ -176,42 +173,16 @@ async def request_voucher(request: Request,
     if not request.cookies.get("customer_id"):
         return _login_redirect(request)
 
-    sql = "exec tug_AssignVoucher ?,?"
-
-    voucher = DAL.exec_sp(sql,(partner_id, customer_id))
     partner = DAL.dal(1,"select * from book_partner where id =?",(partner_id,))
     customer= DAL.dal(1,"select * from customer where id = ?",(customer_id,))
 
-
-
-    # is_test = os.getenv("IS_TEST", "False") == "True"
+    voucher = tug_service.assign_voucher(partner[0], customer[0], email)
 
     context = {"request": request,
                "voucher_number": voucher,
                "partner":partner[0],
                "customer":customer[0]
                }
-
-    template_data = {
-        "first_name": customer[0]['first_name'],
-        "last_name": customer[0]['last_name'],
-        "voucher": voucher,
-        "partner": partner[0]['partner_name']
-               }
-
-    subject = f"Your {partner[0]['partner_name']} voucher"
-
-    to_email = email  # to_email = os.getenv("TEST_EMAIL") if is_test else email
-
-
-    category_templates = {
-        1: "d-cf770a728cf04053bddf62d23bde823d",
-        2: "d-67dbc5897de0418690ca15e01797c024",
-        3: "d-5f0a4132ab114d2d839daaf467c47747",
-    }
-    template_id = category_templates[partner[0]['book_category_id']]
-
-    comms.send_email_template(to_email, subject, template_data, template_id)
 
     return templates.TemplateResponse("benefits_v2/_booking_voucher.html", context)
 
@@ -246,96 +217,9 @@ async def manage_booking(
     if not request.cookies.get("customer_id"):
         return _login_redirect(request)
 
-    branch_row = DAL.dal(1, "select branch_name from book_branch where id = ?", (book_branch_id,))
-    book_branch = branch_row[0]["branch_name"] if branch_row else str(book_branch_id)
-
-    sql = "insert into book_booking_tug (client_id, partner_id, booking_date, branch, num_guests) values (?,?,?,?,?)"
-    DAL.dal(0, sql, (book_customer_id, partner_id, book_datetime, book_branch, book_guests))
-
-    body = f"""
-<table width="100%" cellpadding="0" cellspacing="0" style="font-family: Arial, sans-serif; background-color: #f5f5f5; padding: 20px;">
-  <tr>
-    <td align="center">
-
-      <table width="500" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 8px; padding: 20px; border: 1px solid #e0e0e0;">
-
-        <!-- Header -->
-        <tr>
-          <td style="font-size: 20px; font-weight: bold; padding-bottom: 15px; color: #333333;">
-            📅 New Booking Received
-          </td>
-        </tr>
-
-        <!-- Divider -->
-        <tr>
-          <td style="border-top: 1px solid #e0e0e0; padding-top: 15px;"></td>
-        </tr>
-
-        <!-- Booking Details -->
-        <tr>
-          <td>
-            <table width="100%" cellpadding="8" cellspacing="0" style="font-size: 14px; color: #444;">
-
-              <tr>
-                <td style="font-weight: bold; width: 40%;">Name:</td>
-                <td>{book_name}</td>
-              </tr>
-
-              <tr>
-                <td style="font-weight: bold;">Mobile:</td>
-                <td>{book_phone}</td>
-              </tr>
-
-              <tr>
-                <td style="font-weight: bold;">Email:</td>
-                <td>{book_email}</td>
-              </tr>
-
-              <tr>
-                <td style="font-weight: bold;">Partner:</td>
-                <td>{partner_name}</td>
-              </tr>
-
-              <tr>
-                <td style="font-weight: bold;">Branch:</td>
-                <td>{book_branch}</td>
-              </tr>
-
-              <tr>
-                <td style="font-weight: bold;">Booking Date:</td>
-                <td>{book_datetime}</td>
-              </tr>
-
-              <tr>
-                <td style="font-weight: bold;">Guests:</td>
-                <td>{book_guests}</td>
-              </tr>
-
-            </table>
-          </td>
-        </tr>
-
-        <!-- Footer -->
-        <tr>
-          <td style="padding-top: 20px; font-size: 12px; color: #888888; text-align: center;">
-            This booking was submitted via your website.
-          </td>
-        </tr>
-
-      </table>
-
-    </td>
-  </tr>
-</table>
-        """
-
-
-    comms.GenericSendMail(BOOKING_EMAIL, "New Booking Recieved", body)
-
-    try:
-        book_date_display = datetime.strptime(book_datetime, "%Y-%m-%dT%H:%M").strftime("%-d %B %Y")
-    except ValueError:
-        book_date_display = book_datetime
+    tug_service.record_booking(book_customer_id, partner_id, partner_name, book_branch_id,
+                               book_datetime, book_guests, book_name, book_email, book_phone)
+    book_date_display = tug_service.format_booking_date(book_datetime)
 
     return templates.TemplateResponse(
         "benefits_v2/_booking_confirmation.html",

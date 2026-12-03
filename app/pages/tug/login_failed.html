@@ -1,0 +1,24 @@
+{#- Source: build.py page_login_failed() -#}
+{% extends "tug/base.html" %}
+{% import "tug/_components.html" as c with context %}
+{% block title %}Login problem – My Unlimited Rewards{% endblock %}
+{% block main %}
+  <main>
+    {%- set left -%}
+<div class="flex h-[434px] w-[584px] flex-col justify-center gap-6 px-5">
+          <h1 class="h-[106px] font-brand text-[100px] leading-[0.81] text-coral">Oops!</h1>
+          <p class="w-[423px] text-2xl/8 font-semibold text-white">It looks like there's an issue with your login or subscription. Let's get you back on track.</p></div>
+    {%- endset -%}
+    {%- set mob -%}
+<div class="flex flex-col gap-4 pb-8"><h1 class="font-brand text-[95px] leading-[0.81] text-coral">Oops!</h1>
+          <p class="text-lg/7 font-semibold text-white">It looks like there's an issue with your login or subscription. Let's get you back on track.</p></div>
+    {%- endset -%}
+    {%- set card -%}
+{% call c.login_card() %}<div class="flex flex-col justify-center gap-5 lg:h-[296px]">
+          <div class="text-xl/7 font-medium"><p>Simply call us on <a href="tel:0861990000" class="font-bold">0861 990 000</a> and we'll get you back up and running right away.</p><p class="mt-7">We're open Monday to Friday 7am - 7pm; Saturday 8am - 1pm</p></div>
+          <a href="{{ prefix }}/" class="text-base/[0.8] font-bold text-coral">← Back to login</a></div>{% endcall %}
+    {%- endset %}
+    {{ c.login_hero(left, mob, card, grid_pad="lg:px-8") }}
+    {{ c.stats() }}
+  </main>
+{% endblock %}

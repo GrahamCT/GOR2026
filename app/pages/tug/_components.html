@@ -1,0 +1,134 @@
+{#- Jinja ports of the component functions in design/tug/src/build.py.
+    Each macro is named after the build.py function it mirrors; class strings are copied verbatim
+    so a diff in build.py points straight at the macro to update. -#}
+
+{#- cta() – coral button with the black arrow block -#}
+{% macro cta(label, href="#", radius="rounded-[10px]", width="w-full lg:w-[292px]", button=False) -%}
+{%- set r_right = radius.replace("rounded-", "rounded-r-") -%}
+{%- set inner -%}<span class="flex flex-1 items-center pl-[19.64px] text-base leading-none font-bold text-white uppercase">{{ label }}</span><span class="flex w-[52.743px] shrink-0 items-center justify-center {{ r_right }} bg-black"><img src="{{ a('icon-cta-arrow') }}" alt="" width="12" height="9" class="h-[9.103px] w-[11.854px]" /></span>{%- endset -%}
+{%- if button -%}
+<button type="submit" class="flex h-[50.631px] {{ width }} overflow-hidden {{ radius }} bg-coral text-left disabled:opacity-60">{{ inner }}</button>
+{%- else -%}
+<a href="{{ href }}" class="flex h-[50.631px] {{ width }} overflow-hidden {{ radius }} bg-coral text-left">{{ inner }}</a>
+{%- endif -%}
+{%- endmacro %}
+
+{#- field() – ours adds value / required / option values -#}
+{% macro field(label, placeholder, name, typ="text", radius="rounded-[10px]", last=False, select=None, value="", required=True, attrs="") -%}
+{%- set base = "w-full " ~ radius ~ " bg-divider px-4 pt-3 pb-[13px] text-sm leading-[normal] text-ink placeholder:text-[#6b7280] outline-none focus:ring-2 focus:ring-coral/40" -%}
+<div class="flex flex-col gap-1{{ ' pb-2.5' if last }}"><label for="{{ name }}" class="text-[10px]/[15px] text-ink/40 uppercase">{{ label }}</label>
+{%- if select is not none -%}
+<select id="{{ name }}" name="{{ name }}" class="{{ base }} appearance-none text-[#6b7280]"{{ ' required' if required }}><option value="">{{ placeholder }}</option>{% for v, t in select %}<option value="{{ v }}">{{ t }}</option>{% endfor %}</select>
+{%- else -%}
+<input id="{{ name }}" name="{{ name }}" type="{{ typ }}" placeholder="{{ placeholder }}" value="{{ value }}" class="{{ base }}"{{ ' required' if required }} {{ attrs | safe }}/>
+{%- endif %}</div>
+{%- endmacro %}
+
+{#- card_shell() -#}
+{% macro card_shell(extra="") -%}
+<div class="rounded-[10px] border border-[rgba(229,189,185,0.15)] bg-white shadow-[0_32px_64px_-12px_rgba(26,28,28,0.08)] {{ extra }}">{{ caller() }}</div>
+{%- endmacro %}
+
+{#- offer_head() -#}
+{% macro offer_head(title, title_cls, sub) -%}
+<div class="flex flex-col gap-2"><h3 class="{{ title_cls }} font-bold text-coral">{{ title }}</h3><p class="pb-1 text-sm/5 text-ink/40">{{ sub }}</p><div class="h-px bg-muted"></div></div>
+{%- endmacro %}
+
+{% macro terms() -%}
+<p class="text-[10px]/[15px] tracking-[-0.5px] text-ink/40 uppercase">By clicking, you agree to our restaurant partner terms &amp; conditions.</p>
+{%- endmacro %}
+
+{#- Shared HTMX wiring: the POST returns a full page; we swap its <main> in place so a refresh
+    reloads the partner page instead of re-submitting. -#}
+{% macro hx_form(action) -%}
+hx-post="{{ action }}" hx-select="main" hx-target="main" hx-swap="outerHTML show:window:top" hx-disabled-elt="find button"
+{%- endmacro %}
+
+{#- voucher_sidebar() -#}
+{% macro voucher_sidebar(partner, customer, headline, prefix) -%}
+{%- set title_cls = "text-[45px]/[60px] lg:text-[60px]/[60px]" if headline|length <= 8 else "text-[45px]/[60px]" -%}
+{% call card_shell("px-[11px] py-[21px] lg:p-[41px]") %}<div class="flex flex-col gap-5">{{ offer_head(headline, title_cls, "Request your voucher code for " ~ partner.partner_name ~ " now!") }}<form class="flex h-[373.631px] flex-col justify-between" {{ hx_form(prefix ~ "/request_voucher") }}><input type="hidden" name="partner_id" value="{{ partner.id }}" /><h4 class="text-2xl/8 font-semibold">Get your voucher instantly</h4><div class="flex flex-col gap-4">
+{{- field("Full Name", "e.g. Julian Venter", "name", value=(customer.first_name ~ " " ~ customer.last_name)|trim) -}}
+{{- field("Email Address", "julian@example.com", "email", "email", value=customer.email_address or "") -}}
+{{- field("Cell Phone Number", "+27 00 000 0000", "phone", "tel", last=True, value=customer.mobile_number or "") -}}
+{{- cta("request voucher", button=True) }}</div>{{ terms() }}</form></div>{% endcall %}
+{%- endmacro %}
+
+{#- booking_sidebar() -#}
+{% macro booking_sidebar(partner, customer, branches, prefix) -%}
+{% call card_shell("px-[11px] py-[21px] lg:p-[41px]") %}<div class="flex flex-col gap-5">{{ offer_head("Make a booking", "text-[40px]/[56px] lg:text-[50px]/[60px]", "Request your booking & voucher code for " ~ partner.partner_name ~ " now!") }}<form class="flex flex-col gap-2.5" {{ hx_form(prefix ~ "/manage_booking") }}><input type="hidden" name="partner_id" value="{{ partner.id }}" /><h4 class="text-2xl/8 font-semibold">Book your experience &amp; voucher</h4>
+{{- field("Full Name", "e.g. Julian Venter", "book_name", value=(customer.first_name ~ " " ~ customer.last_name)|trim) -}}
+{{- field("Email Address", "julian@example.com", "book_email", "email", value=customer.email_address or "") -}}
+{{- field("Cell Phone Number", "+27 00 000 0000", "book_phone", "tel", last=True, value=customer.mobile_number or "") -}}
+{{- field("Branch", "Select a branch", "book_branch_id", last=True, select=branches) -}}
+{{- field("Booking date and time", "Select date and time", "book_datetime", "datetime-local", last=True, attrs='min="' ~ now_min ~ '" ') -}}
+{{- field("Number of guests", "2", "book_guests", "number", last=True, attrs='min="1" ') -}}
+{{- cta("Make a booking", button=True) }}{{ terms() }}</form></div>{% endcall %}
+{%- endmacro %}
+
+{#- logo_tile() – per-partner logo positioning in build.py replaced by one object-contain rule -#}
+{% macro logo_tile(src, alt="", size="size-32", inner="size-24", logo_cls="absolute inset-0 size-full object-contain") -%}
+<div class="flex {{ size }} shrink-0 items-center justify-center rounded-[20px] bg-white p-4"><div class="relative {{ inner }} overflow-hidden"><img src="{{ src }}" alt="{{ alt }}" class="{{ logo_cls }} grayscale" /></div></div>
+{%- endmacro %}
+
+{#- partner_hero() – driven by the partner row. landing_image serves desktop + mobile (object-cover crops it).
+    build.py hand-tunes sizes per partner; we pick them from data:
+      short names (<=6 chars) get the 96px mobile title (as Spur), experiences top-align (as Acrobranch). -#}
+{% macro partner_hero(partner) -%}
+{%- set exp = partner.book_category_id == 3 -%}
+{%- set name_m = "text-[96px]/[96px]" if partner.partner_name|length <= 6 else "text-[56px]/[64px]" -%}
+{%- set pb = "lg:pb-16" if partner.tagline and partner.tagline|length > 40 else "lg:pb-10" -%}
+{%- set align = "lg:items-start" if exp else "lg:items-center" -%}
+{%- set img_d = media_url(partner.landing_image) -%}
+<section class="relative flex h-[670px] flex-col justify-end overflow-hidden lg:h-[500px]">
+      <picture><source media="(min-width: 1024px)" srcset="{{ img_d }}" /><img src="{{ img_d }}" alt="" class="absolute inset-0 size-full object-cover" /></picture>
+      <div class="absolute inset-x-0 top-0 h-[603px] bg-linear-to-t from-black/80 via-black/20 via-50% to-black/0 lg:h-[651.39px]"></div>
+      <div class="relative mx-auto w-full max-w-[1280px] px-5 py-5 lg:px-8 lg:pt-32 {{ pb }}">
+        <div class="flex flex-col items-start gap-8 lg:flex-row {{ align }}">
+          {{ logo_tile(media_url(partner.logo_image), partner.partner_name) }}
+          <div class="flex flex-col gap-2.5">
+            <h1 class="{{ name_m }} font-bold break-words text-white uppercase lg:text-[96px]/[96px]">{{ partner.partner_name }}</h1>
+            {% if partner.tagline %}<p class="font-manrope text-2xl/8 text-white/80 lg:w-[722px]">{{ partner.tagline }}</p>{% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+{%- endmacro %}
+
+{% macro back(href, label="← Return to partners") -%}
+<a href="{{ href }}" class="text-base/[0.8] font-bold text-coral">{{ label }}</a>
+{%- endmacro %}
+
+{#- description() – blocks: write-up, offer label, offer, call/WhatsApp (CALL + CALL_LINE) -#}
+{% macro description(partner, offer_label, back_href) -%}
+{%- set P = "text-base/[26px] text-ink/70" -%}{%- set PS = "text-base/[26px] font-semibold text-ink/70" -%}
+<div class="flex flex-col gap-6">{{ back(back_href) }}<h2 class="text-5xl/[48px] font-bold">{{ partner.partner_name }}</h2><div class="flex max-w-[672px] flex-col gap-6"><div class="{{ P }}">{{ partner.partner_write_up | safe }}</div><div class="{{ PS }}">{{ offer_label }}</div><div class="{{ P }}">{{ partner.partner_offer | safe }}</div><div class="{{ PS }}">If you prefer to Call or WhatsApp</div><div class="{{ P }}"><p>Call <a href="tel:0101437557" class="underline-offset-2 hover:underline">010 143 7557</a>, or WhatsApp <a href="https://wa.me/27717383238" class="underline-offset-2 hover:underline">071 738 3238</a> (08:00am – 6:00pm, Monday to Friday), or complete the booking form</p></div></div></div>
+{%- endmacro %}
+
+{#- content_grid() -#}
+{% macro content_grid(sidebar, desc) -%}
+<section class="mx-auto flex max-w-[1216px] flex-col gap-10 px-2.5 pt-2 pb-10 lg:flex-row lg:items-start lg:gap-16 lg:px-0 lg:pt-[60px] lg:pb-10 lg:mb-10 lg:min-h-[720px]"><div class="w-full lg:w-[469.333px] lg:shrink-0">{{ sidebar }}</div><div class="w-full px-2.5 lg:w-[682.667px] lg:px-0 ">{{ desc }}</div></section>
+{%- endmacro %}
+
+{#- stats() -#}
+{% macro stats() -%}
+<section class="bg-canvas py-[50px] lg:pt-[61px] lg:pb-[66px]"><ul class="mx-auto flex w-fit flex-col items-start gap-[50px] lg:flex-row lg:gap-[100px]"><li><img src="{{ a('stat-customers') }}" alt="Over R1 billion in claims paid" class="h-[121px] lg:h-[142.229px] aspect-[267.77/142.229]" /></li><li><img src="{{ a('stat-claims') }}" alt="Over 30 years in business" class="h-[116px] lg:h-[136.238px] aspect-[250.429/136.238]" /></li><li><img src="{{ a('stat-offices') }}" alt="Over 32 offices nationwide" class="h-[116px] lg:h-[136.238px] aspect-[285.767/136.238]" /></li></ul></section>
+{%- endmacro %}
+
+{#- login_hero() + login_card() -#}
+{% macro login_hero(left_desktop, mobile_top, card, grid_pad="lg:pr-8 lg:pl-0") -%}
+<section class="relative overflow-hidden bg-canvas lg:h-[500px]">
+      <picture><source media="(min-width: 1024px)" srcset="{{ a('login-hero-desktop') }}" />
+        <img src="{{ a('login-hero-mobile') }}" alt="Smiling man enjoying time with friends" class="absolute inset-0 size-full object-cover" /></picture>
+      <div class="relative mx-auto flex min-h-[670px] max-w-[1440px] flex-col items-center gap-0 px-5 pt-[92px] pb-[33px] lg:grid lg:h-[500px] lg:min-h-0 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-[30px] {{ grid_pad }}">
+        <div class="w-full lg:hidden">{{ mobile_top }}</div>
+        <div class="hidden lg:block">{{ left_desktop }}</div>
+        <div class="flex w-full justify-center">{{ card }}</div>
+      </div>
+    </section>
+{%- endmacro %}
+
+{% macro login_card() -%}
+{%- set body = caller() -%}
+{% call card_shell("w-full max-w-[362px] p-[21px] lg:max-w-none lg:w-[469.333px] lg:p-[41px]") %}{{ body }}{% endcall %}
+{%- endmacro %}

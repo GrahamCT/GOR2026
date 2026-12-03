@@ -187,6 +187,8 @@ async def partner_update(
     existing_logo: str = Form(""),
     existing_landing: str = Form(""),
     is_active: str = Form("0"),
+    tagline: str = Form(""),
+    is_featured: str = Form("0"),
     logo_image: UploadFile = File(None),
     landing_image: UploadFile = File(None),
 ):
@@ -209,12 +211,16 @@ async def partner_update(
             partner_write_up = ?,
             partner_offer = ?,
             book_category_id = ?,
-            isActive = ?
+            isActive = ?,
+            tagline = ?,
+            is_featured = ?
         WHERE id = ?
     """
     generic_execute(sql, (partner_name, logo_path, landing_path,
                           partner_write_up, partner_offer,
                           book_category_id, int(is_active == "1"),
+                          tagline.strip() or None,
+                          int(is_featured == "1"),
                           partner_id))
 
     partners = generic_fetch_data(PARTNERS_QUERY) or []

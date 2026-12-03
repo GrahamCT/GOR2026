@@ -1,0 +1,15 @@
+{#- Source: build.py page_spur() / page_bootlegger() (voucher) and page_acrobranch() (booking) -#}
+{% extends "tug/base.html" %}
+{% import "tug/_components.html" as c with context %}
+{% block title %}{{ partner.partner_name }} – {{ cat.title }}{% endblock %}
+{% block main %}
+  <main>
+    {{ c.partner_hero(partner) }}
+    {%- if partner.book_category_id == 3 %}
+    {%- set side = c.booking_sidebar(partner, customer, branches, prefix) %}
+    {%- else %}
+    {%- set side = c.voucher_sidebar(partner, customer, cat.offer_headline, prefix) %}
+    {%- endif %}
+    {{ c.content_grid(side, c.description(partner, partner.offer_label or cat.offer_label_default, prefix ~ "/" ~ cat_slug)) }}
+  </main>
+{% endblock %}
