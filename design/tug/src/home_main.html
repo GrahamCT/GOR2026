@@ -1,0 +1,144 @@
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="relative flex h-[670px] items-end overflow-hidden bg-canvas lg:h-[500px] lg:items-center lg:px-8 lg:py-[30px]">
+      <picture>
+        <source media="(min-width: 1024px)" srcset="{{a:hero-desktop}}" />
+        <img src="{{a:hero-mobile}}" alt="Smiling woman waving on a city overpass"
+             width="402" height="670" class="absolute inset-0 size-full object-cover" />
+      </picture>
+      <!-- mobile: bottom-up white fade / desktop: left-right white fade -->
+      <div class="absolute inset-0 bg-linear-to-t from-white/80 from-[16.166%] via-white/20 via-[63.729%] to-white/0 to-[91.686%]
+                  lg:bg-linear-to-r lg:from-white/80 lg:from-0% lg:via-white/20 lg:via-50% lg:to-white/0 lg:to-100%"></div>
+
+      <div class="relative mx-auto w-full max-w-[1440px] px-5 py-5 lg:px-0 lg:py-0">
+        <div class="flex flex-col gap-6 lg:w-[523px] lg:gap-5">
+          <h1 class="font-brand text-[95px] leading-[0.81] text-coral lg:h-[170px] lg:w-[508px] lg:text-[100px]">
+            More value, Every day
+          </h1>
+          <p class="hidden w-[488px] text-2xl/8 font-semibold lg:block">
+            With My Unlimited, you unlock <strong class="font-bold">unbeatable value</strong> from day one. The more you use your benefits, the harder your membership works for you.
+          </p>
+          <div class="pt-4 lg:pt-0">
+            <a href="#rewards" class="flex h-[51px] w-full overflow-hidden rounded-[10px] bg-coral lg:h-[50.631px] lg:w-[292px]">
+              <span class="flex flex-1 items-center pl-[19.64px] text-base leading-none font-bold text-white uppercase">explore your rewards</span>
+              <span class="flex w-[52.743px] items-center justify-center rounded-r-[10px] bg-black">
+                <img src="{{a:icon-cta-arrow}}" alt="" width="12" height="9" class="h-[9.103px] w-[11.854px]" />
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REWARDS GRID + FEATURED PARTNER ============ -->
+    <section id="rewards" class="mx-auto flex max-w-[1280px] flex-col gap-10 px-5 py-10 lg:px-8 lg:py-5">
+      <h2 class="max-w-[672px] text-5xl/[60px] font-bold">Your 2-For-1 rewards</h2>
+
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-8">
+        <!-- Card: Dining -->
+        <article class="flex h-[400px] flex-col rounded-[10px] border border-transparent bg-white px-[49px] py-[31px] shadow-card lg:h-[420px] lg:py-[49px]">
+          <div class="flex min-h-[302px] flex-1 flex-col gap-4 pb-3">
+            <img src="{{a:card-dining}}" alt="" width="91" height="82" class="h-[81.931px] w-[91.278px]" />
+            <h3 class="pt-4 text-3xl/9 font-bold">2-for-1 Dining</h3>
+            <p class="text-base/[26px] text-ink/60">Up to R100 off your second main meal.</p>
+            <ul class="flex flex-col gap-[11.5px] pt-2">
+              <li class="flex items-center gap-3 text-sm/5 font-semibold"><img src="{{a:icon-check}}" alt="" class="size-[11.667px]" />Casual &amp; Fine Dining</li>
+              <li class="flex items-center gap-3 text-sm/5 font-semibold"><img src="{{a:icon-check}}" alt="" class="size-[11.667px]" />Nationwide Coverage</li>
+            </ul>
+          </div>
+          <a href="/dining" class="mt-2.5 inline-flex items-center gap-2 self-start font-manrope text-xs/4 tracking-[1.2px] text-coral">
+            EXPLORE VENUES <img src="{{a:icon-arrow-sm}}" alt="" class="size-[9.333px]" />
+          </a>
+        </article>
+
+        <!-- Card: Coffee -->
+        <article class="flex h-[400px] flex-col rounded-[10px] border border-transparent bg-white px-[49px] py-[31px] shadow-card lg:h-[420px] lg:py-[49px]">
+          <div class="flex min-h-[302px] flex-1 flex-col gap-4 pb-3">
+            <img src="{{a:card-coffee}}" alt="" width="76" height="79" class="h-[78.859px] w-[76.497px]" />
+            <h3 class="pt-4 text-3xl/9 font-bold">2-for-1 Coffee</h3>
+            <p class="text-base/[26px] text-ink/60">R20 off your second cup.</p>
+            <ul class="flex flex-col gap-[11.5px] pt-2">
+              <li class="flex items-center gap-3 text-sm/5 font-semibold"><img src="{{a:icon-check}}" alt="" class="size-[11.667px]" />Daily Redemption</li>
+              <li class="flex items-center gap-3 text-sm/5 font-semibold"><img src="{{a:icon-check}}" alt="" class="size-[11.667px]" />Artisan Roasteries</li>
+            </ul>
+          </div>
+          <a href="/coffee" class="mt-2.5 inline-flex items-center gap-2 self-start font-manrope text-xs/4 tracking-[1.2px] text-coral">
+            FIND A CAFE <img src="{{a:icon-arrow-sm}}" alt="" class="size-[9.333px]" />
+          </a>
+        </article>
+
+        <!-- Card: Experiences -->
+        <article class="flex h-[400px] flex-col rounded-[10px] border border-transparent bg-white px-[49px] py-[31px] shadow-card lg:h-[420px] lg:py-[49px]">
+          <div class="flex min-h-[302px] flex-1 flex-col gap-4 pb-3">
+            <img src="{{a:card-experiences}}" alt="" width="75" height="77" class="h-[76.856px] w-[75px]" />
+            <h3 class="pt-4 text-3xl/9 font-bold">2-for-1 Experiences</h3>
+            <p class="text-base/[26px] text-ink/60">Your second experience is FREE.</p>
+            <ul class="flex flex-col gap-[11.5px] pt-2">
+              <li class="flex items-center gap-3 text-sm/5 font-semibold"><img src="{{a:icon-check}}" alt="" class="size-[11.667px]" />Adventure and Entertainment</li>
+              <li class="flex items-center gap-3 text-sm/5 font-semibold"><img src="{{a:icon-check}}" alt="" class="size-[11.667px]" />Outdoor Fun</li>
+            </ul>
+          </div>
+          <a href="/experiences" class="mt-2.5 inline-flex items-center gap-2 self-start font-manrope text-xs/4 tracking-[1.2px] text-coral">
+            BOOK NOW <img src="{{a:icon-arrow-sm}}" alt="" class="size-[9.333px]" />
+          </a>
+        </article>
+      </div>
+
+      <!-- Featured partner -->
+      <article class="relative -mx-5 -mb-10 flex h-[369px] flex-col justify-between overflow-hidden rounded-[10px] px-5 py-3.5 drop-shadow-feature
+                      lg:mx-0 lg:mb-0 lg:justify-center lg:p-0">
+        <img src="{{a:featured-bootlegger}}" alt="Bootlegger coffee cup and cookie"
+             width="1216" height="369" class="absolute inset-0 size-full object-cover" />
+        <div class="absolute inset-x-0 top-[-61px] bottom-0 bg-linear-to-t from-black/80 via-black/20 via-50% to-black/0"></div>
+
+        <p class="relative text-lg/[60px] font-bold text-white lg:pl-[30px]">Featured partner</p>
+
+        <div class="relative flex flex-col gap-2.5 lg:flex-1 lg:flex-row lg:items-center lg:gap-8 lg:px-8 lg:pt-32 lg:pb-10">
+          <div class="flex size-[101px] shrink-0 items-center justify-center rounded-[20px] bg-white lg:size-32 lg:p-4">
+            <img src="{{a:logo-bootlegger}}" alt="Bootlegger" class="size-[83px] object-cover grayscale lg:size-24" />
+          </div>
+          <div>
+            <h3 class="h-14 text-[40px]/[65px] font-bold text-white uppercase lg:h-[70px] lg:text-[56px]/[65px]">Bootlegger</h3>
+            <p class="font-manrope text-2xl/8 text-white/80">2-for-1 Coffee</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="mt-0 overflow-hidden bg-white px-5 py-[100px] lg:mt-[23px] lg:px-8 lg:py-[60px]">
+      <div class="mx-auto flex max-w-[1216px] flex-col lg:gap-20">
+        <h2 class="text-[60px]/[66px] font-bold lg:leading-[60px]">How 2-for-1 rewards work</h2>
+
+        <ol class="flex flex-col gap-6 lg:grid lg:grid-cols-3 lg:gap-16">
+          <li class="relative pt-5 lg:pt-12">
+            <span aria-hidden="true" class="absolute top-[-116px] left-0 hidden font-brand text-[120px]/[192px] font-black text-coral/10 lg:block">01</span>
+            <div class="relative flex items-center gap-4">
+              <span class="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-coral">
+                <span class="relative h-[22.25px] w-[22.478px]"><span class="absolute inset-[-4.49%_-3.19%_-3.21%_-4.45%]"><img src="{{a:step-1}}" alt="" class="block size-full max-w-none" /></span></span>
+              </span>
+              <h4 class="w-[244px] text-2xl/8 font-bold">Choose your 2-for-1 rewards partner</h4>
+            </div>
+          </li>
+          <li class="relative pt-5 lg:pt-12">
+            <span aria-hidden="true" class="absolute top-[-116px] left-[0.33px] hidden font-brand text-[120px]/[192px] font-black text-coral/10 lg:block">02</span>
+            <div class="relative flex items-center gap-4">
+              <span class="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-coral">
+                <span class="relative h-3.5 w-[18px]"><span class="absolute inset-[-3.57%_-2.78%]"><img src="{{a:step-2}}" alt="" class="block size-full max-w-none" /></span></span>
+              </span>
+              <h4 class="w-[244px] text-2xl/8 font-bold">Get your unique digital voucher</h4>
+            </div>
+          </li>
+          <li class="relative pt-5 lg:pt-12">
+            <span aria-hidden="true" class="absolute top-[-116px] left-[-0.33px] hidden font-brand text-[120px]/[192px] font-black text-coral/10 lg:block">03</span>
+            <div class="relative flex items-center gap-4">
+              <span class="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-coral">
+                <img src="{{a:step-3}}" alt="" class="h-[13.385px] w-[18.615px]" />
+              </span>
+              <h4 class="w-[244px] text-2xl/8 font-bold">Present your voucher and save</h4>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>

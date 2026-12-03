@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spur – 2-for-1 Dining</title>
+
+  <!-- Google-hosted fonts used in the design -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400&family=Space+Grotesk:wght@400&display=swap" rel="stylesheet" />
+
+  <!-- Brand fonts (Frontify Brand Essentials – permanent, CORS-enabled) -->
+  <style>
+    @font-face { font-family: "Gilroy"; font-weight: 400; font-display: swap; src: url("https://brand.theunlimited.co.za/api/brand-essentials-font-file/JdH2nSRz2HNgnzx8i3AL") format("opentype"); }
+    @font-face { font-family: "Gilroy"; font-weight: 500; font-display: swap; src: url("https://brand.theunlimited.co.za/api/brand-essentials-font-file/eN7ukLmWVsteK6vBjDJP") format("opentype"); }
+    @font-face { font-family: "Gilroy"; font-weight: 600; font-display: swap; src: url("https://brand.theunlimited.co.za/api/brand-essentials-font-file/FUaBMexNS9nHW12v8M6d") format("opentype"); }
+    @font-face { font-family: "Gilroy"; font-weight: 700; font-display: swap; src: url("https://brand.theunlimited.co.za/api/brand-essentials-font-file/roHodvgJxo2RPRi84DxT") format("opentype"); }
+    @font-face { font-family: "The Unlimited Sans"; font-weight: 400; font-display: swap; src: url("https://brand.theunlimited.co.za/api/brand-essentials-font-file/JtM2tisBRq8VDF6HC5VK") format("woff2"), url("https://brand.theunlimited.co.za/api/brand-essentials-font-file/WvbdBvoQ8U8Jfaows62i") format("woff"); }
+    @font-face { font-family: "The Unlimited Sans"; font-weight: 900; font-display: swap; src: url("https://brand.theunlimited.co.za/api/brand-essentials-font-file/219N5cg5vmbUXWrmM2iq") format("woff2"), url("https://brand.theunlimited.co.za/api/brand-essentials-font-file/onFpJhiSbQwd96NNvHgG") format("woff"); }
+  </style>
+
+  <!-- Tailwind v4 (browser build for preview; swap for your build pipeline in production) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-coral: #fa453d;
+      --color-ink: #1a1c1c;
+      --color-canvas: #f9f9f9;
+      --color-divider: #f3f3f3;
+      --color-muted: #e8e8e8;
+
+      --font-gilroy: "Gilroy", ui-sans-serif, system-ui, sans-serif;
+      --font-brand: "The Unlimited Sans", "Gilroy", ui-sans-serif, sans-serif;
+      --font-manrope: "Manrope", ui-sans-serif, system-ui, sans-serif;
+      --font-grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+      --shadow-card: 0 32px 64px -12px rgba(26, 28, 28, 0.06);
+      --shadow-nav: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --drop-shadow-feature: 0 32px 32px rgba(0, 0, 0, 0.06);
+    }
+  </style>
+</head>
+
+<body class="bg-canvas font-gilroy text-ink antialiased">
+
+  <header class="sticky top-0 z-50 bg-white/80 shadow-nav backdrop-blur-[12px]">
+    <div class="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between pr-5 lg:pr-8">
+      <a href="/" aria-label="The Unlimited – home" class="block">
+        <img src="https://media.ffycdn.net/eu/the-unlimited/1p4HdMr34DPMoE43Fu82.svg" alt="The Unlimited" width="182" height="26" class="h-[26.303px] w-[182.008px]" />
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
+        <a href="index.html" class="font-grotesk text-base/6 tracking-[-0.4px] text-ink hover:text-coral">Rewards</a>
+        <a href="dining.html" aria-current="page" class="border-b-2 border-coral pb-1.5 font-grotesk text-base/6 tracking-[-0.4px] text-coral">Dining</a>
+        <a href="coffee.html" class="font-grotesk text-base/6 tracking-[-0.4px] text-ink hover:text-coral">Coffee</a>
+        <a href="experiences.html" class="font-grotesk text-base/6 tracking-[-0.4px] text-ink hover:text-coral">Experiences</a>
+        <a href="login.html" class="font-grotesk text-base/6 tracking-[-0.4px] text-ink hover:text-coral">My Account</a>
+      </nav>
+
+      <!-- Desktop actions -->
+      <div class="hidden items-center gap-6 lg:flex">
+        <button type="button" aria-label="Search" class="flex items-center justify-center">
+          <img src="https://media.ffycdn.net/eu/the-unlimited/ecbNDzE24aJFkkdFuYjL.svg" alt="" width="18" height="18" class="size-[18px]" />
+        </button>
+        <button type="button" aria-label="Notifications" class="flex items-center justify-center">
+          <img src="https://media.ffycdn.net/eu/the-unlimited/E5C7r4Nig86NtkPhnDfi.svg" alt="" width="16" height="20" class="h-5 w-4" />
+        </button>
+        <a href="/account" aria-label="My account" class="size-10 overflow-hidden rounded-full bg-muted">
+          <img src="https://media.ffycdn.net/eu/the-unlimited/CnGhNyqrukbJ8xAiWaKt.png" alt="" width="40" height="40" class="size-10 object-cover" />
+        </a>
+      </div>
+
+      <!-- Mobile burger -->
+      <button type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
+              class="relative h-[27px] w-[38px] lg:hidden">
+        <span class="absolute inset-[-7.41%_-5.26%]"><img src="https://media.ffycdn.net/eu/the-unlimited/fheKPZK326mHcFRpSkgE.svg" alt="" class="block size-full max-w-none" /></span>
+      </button>
+
+      <div class="absolute inset-x-0 bottom-0 h-px bg-divider"></div>
+    </div>
+
+    <!-- Mobile menu (not in Figma – minimal panel using the desktop nav items) -->
+    <nav id="mobile-menu" class="hidden border-t border-divider bg-white px-5 py-4 lg:hidden" aria-label="Mobile">
+      <ul class="flex flex-col gap-4 font-grotesk text-base/6 tracking-[-0.4px]">
+        <li><a href="index.html">Rewards</a></li>
+        <li><a href="dining.html" class="text-coral">Dining</a></li>
+        <li><a href="coffee.html">Coffee</a></li>
+        <li><a href="experiences.html">Experiences</a></li>
+        <li><a href="login.html">My Account</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="relative flex h-[670px] flex-col justify-end overflow-hidden lg:h-[500px]">
+      <picture><source media="(min-width: 1024px)" srcset="https://media.ffycdn.net/eu/the-unlimited/8DVukSgteQq3SGsoFNna.jpg" /><img src="https://media.ffycdn.net/eu/the-unlimited/RjTWybvrqf8Xjee7Hn2A.jpg" alt="" class="absolute inset-0 size-full object-cover" /></picture>
+      <div class="absolute inset-x-0 top-0 h-[603px] bg-linear-to-t from-black/80 via-black/20 via-50% to-black/0 lg:h-[651.39px]"></div>
+      <div class="relative mx-auto w-full max-w-[1280px] px-5 py-5 lg:px-8 lg:pt-32 lg:pb-10">
+        <div class="flex flex-col items-start gap-8 lg:flex-row lg:items-center">
+          <div class="flex size-32 shrink-0 items-center justify-center rounded-[20px] bg-white p-4"><div class="relative size-24 overflow-hidden"><img src="https://media.ffycdn.net/eu/the-unlimited/hw9GecX9nHZ8f6AJZjSq.png" alt="" class="absolute top-[0.5px] left-[7px] h-[95.5px] w-[81px] object-contain object-top grayscale" /></div></div>
+          <div class="flex flex-col gap-2.5">
+            <h1 class="text-[96px]/[96px] font-bold break-words text-white uppercase lg:text-[96px]/[96px]">spur</h1>
+            <p class="font-manrope text-2xl/8 text-white/80 lg:w-[305px]">That legendary Spur taste</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="mx-auto flex max-w-[1216px] flex-col gap-10 px-2.5 pt-2 pb-10 lg:flex-row lg:items-start lg:gap-16 lg:px-0 lg:pt-[60px] lg:pb-10 lg:mb-10 lg:min-h-[720px]"><div class="w-full lg:w-[469.333px] lg:shrink-0"><div class="rounded-[10px] border border-[rgba(229,189,185,0.15)] bg-white shadow-[0_32px_64px_-12px_rgba(26,28,28,0.08)] px-[11px] py-[21px] lg:p-[41px]"><div class="flex flex-col gap-5"><div class="flex flex-col gap-2"><h3 class="text-[45px]/[60px] font-bold text-coral">UP TO R100 OFF</h3><p class="pb-1 text-sm/5 text-ink/40">Request your voucher code for Spur now!</p><div class="h-px bg-muted"></div></div><form class="flex h-[373.631px] flex-col justify-between" action="#" method="post"><h4 class="text-2xl/8 font-semibold">Get your voucher instantly</h4><div class="flex flex-col gap-4"><div class="flex flex-col gap-1"><label for="name" class="text-[10px]/[15px] text-ink/40 uppercase">Full Name</label><input id="name" name="name" type="text" placeholder="e.g. Julian Venter" class="w-full rounded-[10px] bg-divider px-4 pt-3 pb-[13px] text-sm leading-[normal] text-ink placeholder:text-[#6b7280] outline-none focus:ring-2 focus:ring-coral/40" /></div><div class="flex flex-col gap-1"><label for="email" class="text-[10px]/[15px] text-ink/40 uppercase">Email Address</label><input id="email" name="email" type="email" placeholder="julian@example.com" class="w-full rounded-[10px] bg-divider px-4 pt-3 pb-[13px] text-sm leading-[normal] text-ink placeholder:text-[#6b7280] outline-none focus:ring-2 focus:ring-coral/40" /></div><div class="flex flex-col gap-1 pb-2.5"><label for="phone" class="text-[10px]/[15px] text-ink/40 uppercase">Cell Phone Number</label><input id="phone" name="phone" type="tel" placeholder="+27 00 000 0000" class="w-full rounded-[10px] bg-divider px-4 pt-3 pb-[13px] text-sm leading-[normal] text-ink placeholder:text-[#6b7280] outline-none focus:ring-2 focus:ring-coral/40" /></div><button type="submit" class="flex h-[50.631px] w-full lg:w-[292px] overflow-hidden rounded-[10px] bg-coral text-left"><span class="flex flex-1 items-center pl-[19.64px] text-base leading-none font-bold text-white uppercase">request voucher</span><span class="flex w-[52.743px] shrink-0 items-center justify-center rounded-r-[10px] bg-black"><img src="https://media.ffycdn.net/eu/the-unlimited/ZKwRa4F3Ssqh24dCHRnE.svg" alt="" width="12" height="9" class="h-[9.103px] w-[11.854px]" /></span></button></div><p class="text-[10px]/[15px] tracking-[-0.5px] text-ink/40 uppercase">By clicking, you agree to our restaurant partner terms &amp; conditions.</p></form></div></div></div><div class="w-full px-2.5 lg:w-[682.667px] lg:px-0 "><div class="flex flex-col gap-6"><a href="dining.html" class="text-base/[0.8] font-bold text-coral">← Return to partners</a><h2 class="text-5xl/[48px] font-bold">Spur</h2><div class="flex max-w-[672px] flex-col gap-6"><div class="text-base/[26px] text-ink/70"><p>Welcome to Spur Steak Ranches family &amp; kids restaurants. We offer sizzling burgers and steaks that the entire family can enjoy together, any day of the week .</p><p>We provide superior quality meals through outstanding food, service, cleanliness and value to each and every customer.</p></div><div class="text-base/[26px] font-semibold text-ink/70">Restaurant offer</div><div class="text-base/[26px] text-ink/70"><p>Buy one main meal and get up to R100 off your second main meal. Request your voucher to begin reaping the benefits.</p></div><div class="text-base/[26px] font-semibold text-ink/70">If you prefer to Call or WhatsApp</div><div class="text-base/[26px] text-ink/70"><p>Call <a href="tel:0101437557" class="underline-offset-2 hover:underline">010 143 7557</a>, or WhatsApp <a href="https://wa.me/27717383238" class="underline-offset-2 hover:underline">071 738 3238</a> (08:00am – 6:00pm, Monday to Friday), or complete the booking form</p></div></div></div></div></section>
+  </main>
+
+  <!-- ============ FOOTER (shared: desktop 1280x385 / mobile 402x435) ============ -->
+  <footer class="bg-white">
+    <!-- Mobile -->
+    <div class="flex flex-col items-center gap-5 px-5 pt-[43px] pb-5 lg:hidden">
+      <div class="-mr-5 flex flex-col items-end gap-[18px] self-stretch">
+        <img src="https://media.ffycdn.net/eu/the-unlimited/Dv37DSjBZCmeCi8x4Z3s.svg" alt="The Unlimited" class="aspect-[383.999/55.555] w-full max-w-[384px]" />
+        <img src="https://media.ffycdn.net/eu/the-unlimited/SZ7Rw4AT3GzW5VtZG4yK.svg" alt="Insurance | Lifestyle | Rewards" class="h-[17.114px] w-[251.733px]" />
+      </div>
+      <a href="tel:0861990000" aria-label="Call or WhatsApp 0861 990 000">
+        <img src="https://media.ffycdn.net/eu/the-unlimited/Z6z7RnKZMVWgBRcszwjs.svg" alt="Call or WhatsApp 0861 990 000 – Emergencies, Customer Care, Claims" class="h-[162.137px] w-[311.475px]" />
+      </a>
+      <ul class="flex items-center gap-[17px] py-5" aria-label="Social media">
+        <li><a href="#" aria-label="Instagram"><img src="https://media.ffycdn.net/eu/the-unlimited/CoptmKrAPAmRnMiVk1E1.svg" alt="" class="size-[44.379px]" /></a></li>
+        <li><a href="#" aria-label="LinkedIn"><img src="https://media.ffycdn.net/eu/the-unlimited/iZncMzWCEjoPhyZZd1Wo.svg" alt="" class="size-[44.379px]" /></a></li>
+        <li><a href="#" aria-label="X"><img src="https://media.ffycdn.net/eu/the-unlimited/sGryf2uhDDLFRvpAr9NS.svg" alt="" class="size-[44.379px]" /></a></li>
+        <li><a href="#" aria-label="Facebook"><img src="https://media.ffycdn.net/eu/the-unlimited/5WreD4XbzRaNp8bg41dX.svg" alt="" class="size-[44.379px]" /></a></li>
+        <li><a href="#" aria-label="YouTube"><img src="https://media.ffycdn.net/eu/the-unlimited/aQf587GmFuVCwcxb2FAe.svg" alt="" class="size-[44.379px]" /></a></li>
+        <li><a href="#" aria-label="WhatsApp"><img src="https://media.ffycdn.net/eu/the-unlimited/9qC82Wj2ugvViPbLaHag.svg" alt="" class="size-[44.379px]" /></a></li>
+      </ul>
+    </div>
+
+    <!-- Desktop -->
+    <div class="hidden h-[385px] w-full justify-between pt-[48.46px] lg:flex">
+      <div class="flex flex-col">
+        <div class="flex items-start">
+          <img src="https://media.ffycdn.net/eu/the-unlimited/CD8RpWpNjdhBBS4iAKAc.svg" alt="" class="mt-[6.4px] h-[65.092px] w-[15.805px]" />
+          <p class="ml-[19.02px] text-[12.062px] leading-normal font-bold text-coral">Unlimit Your Life.</p>
+        </div>
+        <a href="tel:0861990000" class="mt-[45.85px] ml-8" aria-label="Call or WhatsApp 0861 990 000">
+          <img src="https://media.ffycdn.net/eu/the-unlimited/Z6z7RnKZMVWgBRcszwjs.svg" alt="Call or WhatsApp 0861 990 000 – Emergencies, Customer Care, Claims" class="h-[162.137px] w-[311.474px]" />
+        </a>
+      </div>
+      <div class="flex flex-col items-end">
+        <img src="https://media.ffycdn.net/eu/the-unlimited/Dv37DSjBZCmeCi8x4Z3s.svg" alt="The Unlimited" class="mt-[3.55px] aspect-[383.999/55.555] h-[65.811px]" />
+        <img src="https://media.ffycdn.net/eu/the-unlimited/SZ7Rw4AT3GzW5VtZG4yK.svg" alt="Insurance | Lifestyle | Rewards" class="mt-[20.4px] mr-[9.6px] h-[20.62px] w-[306.367px]" />
+        <ul class="mt-auto mr-[31.6px] mb-[60.7px] flex items-center gap-[17px]" aria-label="Social media">
+          <li><a href="#" aria-label="Instagram"><img src="https://media.ffycdn.net/eu/the-unlimited/CoptmKrAPAmRnMiVk1E1.svg" alt="" class="size-[44.379px]" /></a></li>
+          <li><a href="#" aria-label="LinkedIn"><img src="https://media.ffycdn.net/eu/the-unlimited/iZncMzWCEjoPhyZZd1Wo.svg" alt="" class="size-[44.379px]" /></a></li>
+          <li><a href="#" aria-label="X"><img src="https://media.ffycdn.net/eu/the-unlimited/sGryf2uhDDLFRvpAr9NS.svg" alt="" class="size-[44.379px]" /></a></li>
+          <li><a href="#" aria-label="Facebook"><img src="https://media.ffycdn.net/eu/the-unlimited/5WreD4XbzRaNp8bg41dX.svg" alt="" class="size-[44.379px]" /></a></li>
+          <li><a href="#" aria-label="YouTube"><img src="https://media.ffycdn.net/eu/the-unlimited/aQf587GmFuVCwcxb2FAe.svg" alt="" class="size-[44.379px]" /></a></li>
+          <li><a href="#" aria-label="WhatsApp"><img src="https://media.ffycdn.net/eu/the-unlimited/9qC82Wj2ugvViPbLaHag.svg" alt="" class="size-[44.379px]" /></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</body>
+</html>

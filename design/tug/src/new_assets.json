@@ -1,0 +1,112 @@
+{
+ "login-hero-desktop": [
+  "login-hero-desktop.jpg",
+  "319:2267",
+  "https://www.figma.com/api/mcp/asset/86407a41-79b6-4bf4-ae37-94e3005e44aa.jpeg"
+ ],
+ "login-hero-mobile": [
+  "login-hero-mobile.jpg",
+  "319:2546",
+  "https://www.figma.com/api/mcp/asset/cb5f8d2d-530f-45d0-b789-71ab4a2b6d81.jpeg"
+ ],
+ "my-unlimited-logo": [
+  "my-unlimited-logo.svg",
+  "319:2552",
+  "https://www.figma.com/api/mcp/asset/5770f4e9-2caa-4597-abcf-0321e4d895d6.svg"
+ ],
+ "stat-customers": [
+  "stat-customers.svg",
+  "319:2303",
+  "https://www.figma.com/api/mcp/asset/94d6eeb8-9d80-411a-b00a-306b5d3e156b.svg"
+ ],
+ "stat-claims": [
+  "stat-claims.svg",
+  "319:2332",
+  "https://www.figma.com/api/mcp/asset/43a12dc0-45cc-449e-8c62-61a93f6fcf3a.svg"
+ ],
+ "stat-offices": [
+  "stat-offices.svg",
+  "319:2357",
+  "https://www.figma.com/api/mcp/asset/196ef2e4-d3ba-4d27-a917-2ae5d46d38ea.svg"
+ ],
+ "spur-hero-desktop": [
+  "spur-hero-desktop.jpg",
+  "319:5448",
+  "https://www.figma.com/api/mcp/asset/60e63142-58ed-41b3-aa3c-fd7f42e83481.jpeg"
+ ],
+ "spur-hero-mobile": [
+  "spur-hero-mobile.jpg",
+  "319:9825",
+  "https://www.figma.com/api/mcp/asset/9442a7f3-d981-4168-ada9-951000bc75bb.jpeg"
+ ],
+ "logo-spur": [
+  "logo-spur.png",
+  "319:5456",
+  "https://www.figma.com/api/mcp/asset/7b4e9da0-2810-4ec7-b274-f2eae9fa2f51.png"
+ ],
+ "bootlegger-hero": [
+  "bootlegger-hero.jpg",
+  "319:5908",
+  "https://www.figma.com/api/mcp/asset/65ee29c1-7f89-4431-a01f-13584f667bb2.jpeg"
+ ],
+ "icon-download": [
+  "icon-download.svg",
+  "319:10510",
+  "https://www.figma.com/api/mcp/asset/1a624921-3b60-4b93-a447-0a9541a779a0.svg"
+ ],
+ "experiences-hero": [
+  "experiences-hero.jpg",
+  "319:4948",
+  "https://www.figma.com/api/mcp/asset/f3bd3df6-1ad9-4be6-8e31-25cbb67aa678.jpeg"
+ ],
+ "exp-card-bounce": [
+  "exp-card-bounce.png",
+  "319:5039",
+  "https://www.figma.com/api/mcp/asset/33cea8ea-781d-444f-876c-94feb1a80e1a.png"
+ ],
+ "exp-card-beup": [
+  "exp-card-beup.png",
+  "319:5035",
+  "https://www.figma.com/api/mcp/asset/f28611bb-bfed-4109-beaf-06141c07fe31.png"
+ ],
+ "exp-card-acrobranch": [
+  "exp-card-acrobranch.png",
+  "319:5031",
+  "https://www.figma.com/api/mcp/asset/41d1e897-d152-42f3-bfbb-276b5a0e2e8d.png"
+ ],
+ "exp-card-rush": [
+  "exp-card-rush.png",
+  "319:5043",
+  "https://www.figma.com/api/mcp/asset/d2db8bfb-97d6-4b3a-8775-8fe728a45e67.png"
+ ],
+ "exp-card-totalninja": [
+  "exp-card-totalninja.png",
+  "319:5047",
+  "https://www.figma.com/api/mcp/asset/78945043-6116-4dd9-adf1-e9154285379e.png"
+ ],
+ "exp-card-wildx": [
+  "exp-card-wildx.png",
+  "319:5051",
+  "https://www.figma.com/api/mcp/asset/0841f0ca-b34e-40cc-b7b5-865d8872909d.png"
+ ],
+ "exp-step-3": [
+  "exp-step-3.svg",
+  "319:4996",
+  "https://www.figma.com/api/mcp/asset/30b02299-f1d7-442c-a8d6-84514c8811b8.svg"
+ ],
+ "exp-step-4": [
+  "exp-step-4.svg",
+  "319:4978",
+  "https://www.figma.com/api/mcp/asset/41691b1e-b402-449a-94da-5e6314da5d55.svg"
+ ],
+ "acrobranch-hero": [
+  "acrobranch-hero.jpg",
+  "319:6542",
+  "https://www.figma.com/api/mcp/asset/bc8d8425-3c13-48ec-9ced-0acaacbb053d.jpeg"
+ ],
+ "logo-acrobranch": [
+  "logo-acrobranch.png",
+  "319:6550",
+  "https://www.figma.com/api/mcp/asset/5297433d-45d8-4d02-825a-9f86696efb19.png"
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "dining-hero-desktop": [
+  "dining-hero-desktop.jpg",
+  "https://www.figma.com/api/mcp/asset/432c879d-7ef1-4768-9c12-f804a8a44b19.jpeg"
+ ],
+ "dining-hero-mobile": [
+  "dining-hero-mobile.jpg",
+  "https://www.figma.com/api/mcp/asset/b9d05ab7-a733-47ee-abe4-214c1fdddee1.jpeg"
+ ],
+ "coffee-hero": [
+  "coffee-hero.jpg",
+  "https://www.figma.com/api/mcp/asset/fddc02f2-56f4-4d89-b1b6-77112c3373d2.jpeg"
+ ],
+ "dining-step-2": [
+  "dining-step-2.svg",
+  "https://www.figma.com/api/mcp/asset/9e2124e0-84c0-4029-9885-d6672ca443d3.svg"
+ ],
+ "dining-step-4": [
+  "dining-step-4.svg",
+  "https://www.figma.com/api/mcp/asset/28e5561d-1902-4115-af8e-e42df925db39.svg"
+ ],
+ "coffee-step-4": [
+  "coffee-step-4.svg",
+  "https://www.figma.com/api/mcp/asset/3d13c913-11e1-4c0d-8edf-794688f7e8e4.svg"
+ ],
+ "card-sweetbeet": [
+  "card-sweetbeet.png",
+  "https://www.figma.com/api/mcp/asset/06678aaa-d798-4ce8-935a-37ff4646b989.png"
+ ],
+ "card-muggandbean": [
+  "card-muggandbean.png",
+  "https://www.figma.com/api/mcp/asset/80b746c9-8558-46da-989e-eb856010c958.png"
+ ],
+ "card-hussargrill": [
+  "card-hussargrill.png",
+  "https://www.figma.com/api/mcp/asset/b5fab8e6-c092-4b51-bcb5-85db9f9555f7.png"
+ ],
+ "card-wimpy": [
+  "card-wimpy.png",
+  "https://www.figma.com/api/mcp/asset/608136a4-0714-4fc1-92c3-8dbcb25f19da.png"
+ ],
+ "card-spur": [
+  "card-spur.png",
+  "https://www.figma.com/api/mcp/asset/230f5096-bfed-45ff-b880-0bc1edf22f2d.png"
+ ],
+ "card-rocomamas": [
+  "card-rocomamas.png",
+  "https://www.figma.com/api/mcp/asset/816abb8a-53f5-4eaf-afca-ec9a4bfdce63.png"
+ ],
+ "card-panarottis": [
+  "card-panarottis.png",
+  "https://www.figma.com/api/mcp/asset/152339c2-e618-4327-9cac-2a97a481aad9.png"
+ ],
+ "card-nandos": [
+  "card-nandos.png",
+  "https://www.figma.com/api/mcp/asset/44b4f819-1aaa-41a4-b5f1-4c57b661c03e.png"
+ ],
+ "card-johndorys": [
+  "card-johndorys.png",
+  "https://www.figma.com/api/mcp/asset/829cdc4b-0fb4-426f-ba99-5e3c2b78699b.png"
+ ],
+ "card-colcacchio": [
+  "card-colcacchio.png",
+  "https://www.figma.com/api/mcp/asset/9590a5f7-530f-4e0e-a198-a9b2ef96826d.png"
+ ],
+ "card-casabella": [
+  "card-casabella.png",
+  "https://www.figma.com/api/mcp/asset/acbaf741-3f1a-4167-962a-8aaa27a4a9bb.png"
+ ],
+ "card-krispykreme": [
+  "card-krispykreme.png",
+  "https://www.figma.com/api/mcp/asset/e164083a-8826-4b25-bfa8-9489c77985f0.png"
+ ],
+ "card-steers": [
+  "card-steers.png",
+  "https://www.figma.com/api/mcp/asset/da8a5a5d-be07-46b8-91bb-0a77ace9ba54.png"
+ ],
+ "card-vidaecaffe": [
+  "card-vidaecaffe.png",
+  "https://www.figma.com/api/mcp/asset/bf712c73-0611-43ff-8374-167311bfbea5.png"
+ ],
+ "card-starbucks": [
+  "card-starbucks.png",
+  "https://www.figma.com/api/mcp/asset/53f6a2ae-7ca1-4c89-82fa-0215946eb242.png"
+ ],
+ "card-bootlegger": [
+  "card-bootlegger.png",
+  "https://www.figma.com/api/mcp/asset/85b70efc-c4df-4082-ae4b-86695f33f2bc.png"
+ ]
+}

@@ -15,4 +15,5 @@ pytest.ini
 .coverage
 htmlcov
 dist
-build
+builddesign
+TUG_raw

@@ -1,0 +1,36 @@
+  <header class="sticky top-0 z-50 bg-white/80 shadow-nav backdrop-blur-[12px]">
+    <div class="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between pr-5 lg:pr-8">
+      <a href="/" aria-label="The Unlimited – home" class="block">
+        <img src="{{a:logo}}" alt="The Unlimited" width="182" height="26" class="h-[26.303px] w-[182.008px]" />
+      </a>
+
+      <!-- Desktop nav -->
+      {{nav_desktop}}
+
+      <!-- Desktop actions -->
+      <div class="hidden items-center gap-6 lg:flex">
+        <button type="button" aria-label="Search" class="flex items-center justify-center">
+          <img src="{{a:icon-search}}" alt="" width="18" height="18" class="size-[18px]" />
+        </button>
+        <button type="button" aria-label="Notifications" class="flex items-center justify-center">
+          <img src="{{a:icon-bell}}" alt="" width="16" height="20" class="h-5 w-4" />
+        </button>
+        <a href="/account" aria-label="My account" class="size-10 overflow-hidden rounded-full bg-muted">
+          <img src="{{a:avatar}}" alt="" width="40" height="40" class="size-10 object-cover" />
+        </a>
+      </div>
+
+      <!-- Mobile burger -->
+      <button type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
+              class="relative h-[27px] w-[38px] lg:hidden">
+        <span class="absolute inset-[-7.41%_-5.26%]"><img src="{{a:burger}}" alt="" class="block size-full max-w-none" /></span>
+      </button>
+
+      <div class="absolute inset-x-0 bottom-0 h-px bg-divider"></div>
+    </div>
+
+    <!-- Mobile menu (not in Figma – minimal panel using the desktop nav items) -->
+    <nav id="mobile-menu" class="hidden border-t border-divider bg-white px-5 py-4 lg:hidden" aria-label="Mobile">
+      {{nav_mobile}}
+    </nav>
+  </header>
