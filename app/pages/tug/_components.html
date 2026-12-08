@@ -68,7 +68,7 @@ hx-post="{{ action }}" hx-select="main" hx-target="main" hx-swap="outerHTML show
 
 {#- logo_tile() – per-partner logo positioning in build.py replaced by one object-contain rule -#}
 {% macro logo_tile(src, alt="", size="size-32", inner="size-24", logo_cls="absolute inset-0 size-full object-contain") -%}
-<div class="flex {{ size }} shrink-0 items-center justify-center rounded-[20px] bg-white p-4"><div class="relative {{ inner }} overflow-hidden"><img src="{{ src }}" alt="{{ alt }}" class="{{ logo_cls }} grayscale" /></div></div>
+<div class="flex {{ size }} shrink-0 items-center justify-center rounded-[20px] bg-white p-4"><div class="relative {{ inner }} overflow-hidden"><img src="{{ src }}" alt="{{ alt }}" class="{{ logo_cls }}" /></div></div>
 {%- endmacro %}
 
 {#- partner_hero() – driven by the partner row. landing_image serves desktop + mobile (object-cover crops it).
