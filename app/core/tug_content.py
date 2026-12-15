@@ -1,11 +1,11 @@
-"""Static copy for the TUG redesign (/benefits_new).
+"""Static copy for the TUG site (/benefits).
 
 Mirrors the per-page dicts in design/tug/src/build.py (page_dining, page_coffee,
 page_experiences, STEP*). When the customer changes copy there, change it here.
 Icons are asset keys / small HTML snippets exactly as in build.py.
 """
 
-PREFIX = "/benefits_new"
+PREFIX = "/benefits"
 
 # icon_inset() / STEP1..3 from build.py
 STEP1 = '<span class="relative w-[22.478px] h-[22.25px]"><span class="absolute inset-[-4.49%_-3.19%_-3.21%_-4.45%]"><img src="{step-1}" alt="" class="block size-full max-w-none" /></span></span>'

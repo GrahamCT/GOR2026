@@ -11,3 +11,8 @@ IF COL_LENGTH('book_partner', 'tagline') IS NULL
 
 IF COL_LENGTH('book_partner', 'is_featured') IS NULL
     ALTER TABLE book_partner ADD is_featured BIT NOT NULL CONSTRAINT DF_book_partner_is_featured DEFAULT 0;
+
+-- Featured partner of the day: the date this partner was last featured in the current
+-- rotation cycle (NULL = not yet featured this cycle). Managed by /benefits_new/home.
+IF COL_LENGTH('book_partner', 'featured_date') IS NULL
+    ALTER TABLE book_partner ADD featured_date DATE NULL;

@@ -1,7 +1,7 @@
 # TUG design drop (reference only – not served)
 
 The customer's pages, unchanged. Their `src/build.py` generates the `.html` files from `src/` partials.
-Our live version is `/benefits_new` (`app/routers/tug_new.py`, templates in `app/pages/tug/`).
+Our live version is `/benefits` (`app/routers/tug_new.py`, templates in `app/pages/tug/`).
 
 ## Where their pieces live in our code
 
@@ -29,6 +29,6 @@ Our live version is `/benefits_new` (`app/routers/tug_new.py`, templates in `app
 - Voucher download icon is hidden (the voucher is emailed).
 - Partner logos use one rule (`object-contain`) instead of per-partner positioning.
 - Hero title size / alignment is chosen from data (name length, category) instead of hand-tuned per partner.
-- Featured partner on the home page comes from `book_partner.is_featured`.
+- Featured partner on the home page rotates daily via `book_partner.featured_date` (see `FEATURED_SQL` in `app/routers/tug_new.py`).
 - Partners only have `logo_image` + `landing_image`: listing tiles (their `card-*.png`) are built from the logo on a white card,
   and the hero uses `landing_image` on mobile too (cropped by `object-cover`) instead of a separate mobile crop.

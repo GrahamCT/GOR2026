@@ -9,8 +9,6 @@ from app.routers import crm
 from app.routers import booking
 from app.routers import establishment
 from app.routers import admin
-from app.routers import tug
-from app.routers import tug_v2
 from app.routers import tug_new
 from app.routers import partners
 from app.routers import partner_admin
@@ -23,14 +21,18 @@ app = FastAPI(title="GoRhino")
 async def root():
     return RedirectResponse(url="/benefits")
 
+
+# The redesign was previewed at /benefits_new before it replaced /benefits
+@app.get("/benefits_new{rest:path}")
+async def benefits_new_moved(rest: str):
+    return RedirectResponse(url=f"/benefits{rest}", status_code=301)
+
 #ROUTERS
 app.include_router(testing.router)
 app.include_router(crm.router)
 app.include_router(booking.router)
 app.include_router(establishment.router)
 app.include_router(admin.router)
-app.include_router(tug.router)
-app.include_router(tug_v2.router)
 app.include_router(tug_new.router)
 app.include_router(partners.router)
 app.include_router(partner_admin.router)

@@ -1,4 +1,4 @@
-"""Voucher + booking business logic shared by /benefits (tug_v2) and /benefits_new (tug_new)."""
+"""Voucher + booking business logic for the TUG site (/benefits, app/routers/tug_new.py)."""
 import os
 from datetime import datetime
 from html import escape
@@ -45,8 +45,12 @@ def record_booking(customer_id: int, partner_id: int, partner_name: str, branch_
     branch_row = DAL.dal(1, "select branch_name from book_branch where id = ?", (branch_id,))
     book_branch = branch_row[0]["branch_name"] if branch_row else str(branch_id)
 
+    # The form sends "YYYY-MM-DDTHH:MM", which SQL Server's datetime can't parse as a string: pass a datetime.
+    booking_dt = datetime.strptime(book_datetime, "%Y-%m-%dT%H:%M")
     sql = "insert into book_booking_tug (client_id, partner_id, booking_date, branch, num_guests) values (?,?,?,?,?)"
-    DAL.dal(0, sql, (customer_id, partner_id, book_datetime, book_branch, guests))
+    if DAL.dal(0, sql, (customer_id, partner_id, booking_dt, book_branch, guests)) != "ok":
+        # dal() swallows the error; don't show the member a confirmation for a booking we didn't save
+        raise RuntimeError("Booking could not be saved")
 
     rows = [("Name", name), ("Mobile", phone), ("Email", email), ("Partner", partner_name),
             ("Branch", book_branch), ("Booking Date", book_datetime), ("Guests", guests)]

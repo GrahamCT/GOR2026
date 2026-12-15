@@ -88,7 +88,7 @@
         </article>
       </div>
 
-      <!-- Featured partner (book_partner.is_featured) -->
+      <!-- Featured partner of the day (book_partner.featured_date, rotated in tug_new.home) -->
       {% if featured %}
       <a href="{{ prefix }}/partner/{{ featured.id }}" class="relative -mx-5 -mb-10 flex h-[369px] flex-col justify-between overflow-hidden rounded-[10px] px-5 py-3.5 drop-shadow-feature
                       lg:mx-0 lg:mb-0 lg:justify-center lg:p-0">
@@ -104,7 +104,7 @@
           </div>
           <div>
             <h3 class="h-14 text-[40px]/[65px] font-bold text-white uppercase lg:h-[70px] lg:text-[56px]/[65px]">{{ featured.partner_name }}</h3>
-            <p class="font-manrope text-2xl/8 text-white/80">{{ featured_category }}</p>
+            <p class="font-manrope text-2xl/8 text-white/80">{{ featured.category_header }}</p>
           </div>
         </div>
       </a>

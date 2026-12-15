@@ -31,8 +31,7 @@ Both build a Docker image, push to `gor20206acr.azurecr.io/gorhino-fastapi`, and
 | Router | Prefix | Purpose |
 |---|---|---|
 | `admin.py` | `/admin` | Login, user creation (Argon2 password hashing) |
-| `tug.py` | `/benefits` | Benefits/rewards v1 |
-| `tug_v2.py` | `/benefits_v2` | Benefits/rewards v2 (active dev) |
+| `tug_new.py` | `/benefits` | TUG benefits/rewards site (customer redesign; copy in `app/core/tug_content.py`, templates in `app/pages/tug/`). Also redirects old pre-redesign URLs |
 | `crm.py` | `/crm` | Customer search and lookup |
 | `booking.py` | `/booking` | Booking management |
 | `partners.py` | `/partners` | Partner listing and CRUD |
@@ -72,14 +71,14 @@ customer = data['result_1'][0]
 **HTMX navigation** — most "page transitions" are 204 responses with an `HX-Redirect` header; the HTMX client handles the redirect:
 ```python
 response = Response(status_code=204)
-response.headers["HX-Redirect"] = "/benefits_v2/home"
+response.headers["HX-Redirect"] = "/benefits/home"
 return response
 ```
 
 **Template responses:**
 ```python
 from app.core.templates import templates
-return templates.TemplateResponse("benefits_v2/home.html", {"request": request, "customer": customer})
+return templates.TemplateResponse("tug/home.html", {"request": request, "customer": customer})
 ```
 
 **File uploads** (partner images) are saved to `/app/static/partners/` with slug-based naming: `{prefix}_cat{category_id}_{slug}{ext}`.
